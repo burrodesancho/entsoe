@@ -77,7 +77,7 @@ def parse_prices(root):
 def day_ahead_prices(api_key, zone, start, end=None):
     """Day-ahead prices for local delivery days start..end (inclusive).
 
-    Returns [(local_start, resolution_minutes, EUR/MWh), ...].
+    Returns [(utc_start, resolution_minutes, EUR/MWh), ...].
     """
     # ponytail: one request, API caps it at 1 year; chunk the range if you need more.
     eic, tz_name = ZONES[zone]
@@ -93,4 +93,4 @@ def day_ahead_prices(api_key, zone, start, end=None):
         periodStart=t0.strftime(API_TIME_FORMAT),
         periodEnd=t1.strftime(API_TIME_FORMAT),
     )
-    return [(t.astimezone(tz), m, p) for t, m, p in parse_prices(root) if t0 <= t < t1]
+    return [row for row in parse_prices(root) if t0 <= row[0] < t1]

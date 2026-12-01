@@ -43,4 +43,4 @@ def test_day_ahead_uses_local_day_bounds(monkeypatch):
     assert sent["periodStart"] == "202611302300"
     assert sent["periodEnd"] == "202612012300"
     assert sent["in_Domain"] == sent["out_Domain"] == "10YHR-HEP------M"
-    assert rows[0][0].isoformat() == "2026-12-01T00:00:00+01:00"
+    assert rows[0][0].isoformat() == "2026-11-30T23:00:00+00:00"
