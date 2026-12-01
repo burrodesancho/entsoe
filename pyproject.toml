@@ -10,7 +10,7 @@ requires-python = ">=3.12"
 dependencies = []
 
 [project.scripts]
-entsoe-prices = "entsoe_prices:main"
+entsoe-prices = "entsoe_prices.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]

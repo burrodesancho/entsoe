@@ -19,7 +19,7 @@ from entsoe_prices import day_ahead_prices
 rows = day_ahead_prices(api_key, "HR", date(2026, 12, 1))  # [(local_start, resolution_min, EUR/MWh), ...]
 ```
 
-Add bidding zones to `ZONES` in `src/entsoe_prices/__init__.py` (EIC code + timezone).
+Add bidding zones to `ZONES` in `src/entsoe_prices/client.py` (EIC code + timezone).
 Other ENTSO-E document types can reuse `query(api_key, **params)`.
 
 Tests: `uv run pytest`

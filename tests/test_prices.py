@@ -1,7 +1,7 @@
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 
-import entsoe_prices
+from entsoe_prices import client
 
 DOC = """<?xml version="1.0" encoding="UTF-8"?>
 <Publication_MarketDocument xmlns="urn:iec62325.351:tc57wg16:451-3:publicationdocument:7:3">
@@ -19,7 +19,7 @@ DOC = """<?xml version="1.0" encoding="UTF-8"?>
 
 
 def test_parse_fills_a03_gaps():
-    rows = entsoe_prices.parse_prices(ET.fromstring(DOC))
+    rows = client.parse_prices(ET.fromstring(DOC))
     utc = lambda h, m: datetime(2026, 11, 30, h, m, tzinfo=timezone.utc)
     assert rows == [
         (utc(23, 0), 15, 10.5),
@@ -36,8 +36,8 @@ def test_day_ahead_uses_local_day_bounds(monkeypatch):
         sent.update(params)
         return ET.fromstring(DOC)
 
-    monkeypatch.setattr(entsoe_prices, "query", fake_query)
-    rows = entsoe_prices.day_ahead_prices("key", "HR", date(2026, 12, 1))
+    monkeypatch.setattr(client, "query", fake_query)
+    rows = client.day_ahead_prices("key", "HR", date(2026, 12, 1))
 
     # Zagreb is UTC+1 in winter: local 2026-12-01 = 2026-11-30 23:00Z .. 2026-12-01 23:00Z
     assert sent["periodStart"] == "202611302300"
